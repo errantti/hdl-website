@@ -8,19 +8,20 @@ Public static site for **Hope Dies Last** (Waking Horizon Studio), hosted on Git
 
 | Path | What |
 |---|---|
-| `index.html` | the whole site (one page) |
+| `index.html` | the landing page |
+| `press/` | press kit page (`index.html`, `press.css`) and its downloads in `press/files/` (logos, key art, Steam capsules, 1920x1080 screenshots, `hdl-press-text.txt`) |
 | `assets/js/config.js` | **the two switches**: `steamUrl` and `youtubeId`. Empty = "coming soon" states |
 | `assets/js/main.js` | Steam buttons, click-to-load trailer (youtube-nocookie), gallery lightbox, scroll effects |
 | `assets/css/style.css` | styles; palette tokens at the top of the file |
 | `assets/fonts/` | Cinzel + Crimson Pro (the game's fonts), Latin subset, WOFF, self-hosted; OFL licences alongside |
 | `assets/img/` | web-sized copies of the confirmed art (see Sources) |
-| `assets/img/gallery/placeholder-*.jpg` | **placeholders**: replace with real screenshots (full 1600x900 + `-thumb` 640x360) and update the alt text in `index.html` |
+| `assets/img/gallery/*.jpg` | confirmed screenshots (full 1600x900 + `-thumb`); from `hdl-marketing-extras/screenshots/confirmed/jpg`. First entry is the wide featured tile |
 
 ## Going live checklist
 
 1. `config.js`: set `steamUrl` and `youtubeId`.
-2. Replace the gallery placeholders with real screenshots.
-3. `index.html`: make `og:image` an absolute URL, add the release date / press kit / socials where the TODO comments are.
+2. Gallery: real screenshots are in; swap or reorder as needed (alt text lives in `index.html`).
+3. `index.html` and `press/index.html`: make `og:image` an absolute URL; add release date, price, Steam URL, press contact and socials where the TODO comments are. Keep `press/files/hdl-press-text.txt` in step with the Steam texts (`ProjectDocs/design/30_Marketing_Copy.md`).
 4. Push, then GitHub: Settings > Pages > Deploy from branch `main`, folder `/ (root)`.
 
 ## Local preview
