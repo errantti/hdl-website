@@ -1,8 +1,8 @@
-// Site switches. Edit these two values when the links go public.
+/* The site's switches. */
 window.HDL_CONFIG = {
-  // Steam store URL, e.g. "https://store.steampowered.com/app/XXXXXXX/Hope_Dies_Last/".
-  // Empty = every Wishlist button shows as "coming soon" and does nothing.
-  steamUrl: "",
-  // YouTube video id of the trailer (the part after watch?v=). Empty = "Trailer coming soon" placeholder.
-  youtubeId: ""
+  // Steam store page. Used by every wishlist button (the links in the HTML are the no-JavaScript fallback).
+  steamUrl: "https://store.steampowered.com/app/5623640/Hope_Dies_Last/",
+  // YouTube video id, e.g. "dQw4w9WgXcQ". While empty, the trailer plays from trailerFile.
+  youtubeId: "",
+  trailerFile: "assets/video/trailer.mp4"
 };

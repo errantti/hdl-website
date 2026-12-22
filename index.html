@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hope Dies Last</title>
-<meta name="description" content="Hope Dies Last is an action RPG boss rush where you arrive as the last hero falls. Dash through every attack, strike in the openings and break Fate's grip. Solo or two-player co-op.">
+<title>Hope Dies Last | Action RPG boss rush, solo or co-op</title>
+<meta name="description" content="Lava flood? Dodge it. Dragonfire? Dodge it. An action RPG boss rush where you arrive as the last hero falls. Solo or two-player co-op. Wishlist on Steam.">
 <meta name="theme-color" content="#0b0a0e">
-<!-- TODO at launch: make og:image / og:url absolute once the domain is known -->
+<!-- Change these absolute URLs if the site gets its own domain -->
+<link rel="canonical" href="https://errantti.github.io/hdl-website/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://errantti.github.io/hdl-website/">
 <meta property="og:title" content="Hope Dies Last">
-<meta property="og:description" content="An action RPG boss rush about dodging everything. Solo or two-player co-op.">
-<meta property="og:image" content="assets/img/og-image.jpg">
+<meta property="og:description" content="Lava flood? Dodge it. Dragonfire? Dodge it. An action RPG boss rush where you arrive as the last hero falls. Solo or two-player co-op. Wishlist on Steam.">
+<meta property="og:image" content="https://errantti.github.io/hdl-website/assets/img/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -34,8 +36,9 @@
     <a href="#about">About</a>
     <a href="#gallery">Gallery</a>
     <a href="#facts">Facts</a>
+    <a href="press/">Press</a>
   </nav>
-  <a class="btn btn-small js-steam" href="#" data-label-off="Steam page soon">Wishlist</a>
+  <a class="btn btn-small js-steam" href="https://store.steampowered.com/app/5623640/Hope_Dies_Last/" target="_blank" rel="noopener"><span>Wishlist</span></a>
 </header>
 
 <main id="main">
@@ -48,108 +51,133 @@
            alt="A masked champion dashes away from a stone golem's slam, leaving a trail of glowing afterimages, in a snowy ruined fortress.">
     </picture>
     <div class="hero-shade" aria-hidden="true"></div>
+    <canvas class="embers" id="embers" aria-hidden="true"></canvas>
     <h1 class="hero-logo"><img src="assets/img/logo.webp" alt="Hope Dies Last" width="1000" height="759"></h1>
   </section>
   <section class="hero-bar" aria-label="Wishlist and trailer">
     <div class="hero-content">
-      <p class="hero-pitch">An action RPG boss rush about dodging everything, and winning the fights everyone else already lost.</p>
+      <div class="hero-pitch">
+        <p class="lead"><span class="dodge">Lava flood? <b>Dodge it.</b></span> <span class="dodge">Dragonfire? <b>Dodge it.</b></span></p>
+        <p>An action RPG boss rush for one or two players.</p>
+      </div>
       <div class="hero-cta">
-        <a class="btn btn-primary js-steam" href="#" data-label-off="Steam page coming soon">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-9.96 9.1l5.36 2.22a2.8 2.8 0 0 1 1.6-.5h.16l2.39-3.46v-.05a3.79 3.79 0 1 1 3.79 3.79h-.09l-3.4 2.43v.13a2.84 2.84 0 0 1-5.63.56L2.4 14.7A10 10 0 1 0 12 2Zm-4.73 15.2-1.23-.51a2.13 2.13 0 1 0 1.16-2.91l1.27.53a1.57 1.57 0 1 1-1.2 2.9Zm9.38-7.58a2.52 2.52 0 1 0-2.52 2.52 2.53 2.53 0 0 0 2.52-2.52Zm-4.42 0a1.9 1.9 0 1 1 1.9 1.9 1.9 1.9 0 0 1-1.9-1.9Z"/></svg>
-          <span>Wishlist on Steam</span>
-        </a>
+        <a class="btn btn-primary js-steam" href="https://store.steampowered.com/app/5623640/Hope_Dies_Last/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-9.96 9.1l5.36 2.22a2.8 2.8 0 0 1 1.6-.5h.16l2.39-3.46v-.05a3.79 3.79 0 1 1 3.79 3.79h-.09l-3.4 2.43v.13a2.84 2.84 0 0 1-5.63.56L2.4 14.7A10 10 0 1 0 12 2Zm-4.73 15.2-1.23-.51a2.13 2.13 0 1 0 1.16-2.91l1.27.53a1.57 1.57 0 1 1-1.2 2.9Zm9.38-7.58a2.52 2.52 0 1 0-2.52 2.52 2.53 2.53 0 0 0 2.52-2.52Zm-4.42 0a1.9 1.9 0 1 1 1.9 1.9 1.9 1.9 0 0 1-1.9-1.9Z"/></svg><span>Wishlist on Steam</span></a>
         <a class="btn btn-ghost" href="#trailer">Watch the trailer</a>
       </div>
-      <p class="hero-meta">PC &middot; Steam Deck &middot; Solo or 2&#8209;player co&#8209;op</p>
     </div>
   </section>
 
-  <!-- INTRO (Steam short description v1) -->
-  <section class="intro" id="intro">
+  <!-- FATE (intro of the Steam long description) -->
+  <section class="fate" aria-label="Premise">
+    <div class="fate-bg clip" aria-hidden="true">
+      <video muted loop playsinline preload="none" poster="assets/video/fate.jpg" tabindex="-1"><source src="assets/video/fate.mp4" type="video/mp4"></video>
+    </div>
     <div class="wrap narrow">
-      <p class="lead"><span class="dodge">Lava flood? <b>Dodge it.</b></span> <span class="dodge">Dragonfire? <b>Dodge it.</b></span></p>
-      <p>Hope Dies Last is an action RPG boss rush where you arrive as the last hero falls. As champion of the God of Last Chances, dash through every attack, strike in the openings and break Fate's grip, one boss at a time. Solo or two-player co-op.</p>
+      <p class="fate-line">Fate has decided how every battle ends.<br><b>The God of Last Chances disagrees.</b></p>
+      <p>As his masked champion, travel from one doomed boss battle to the next, turn the fate of each one around, and give the world a last chance.</p>
     </div>
   </section>
 
-  <!-- TRAILER -->
+  <!-- TRAILER: plays the YouTube video when youtubeId is set in config.js, otherwise the local file -->
   <section class="section" id="trailer">
     <div class="wrap">
       <header class="sec-head">
+        <span class="emblem" aria-hidden="true"><img src="assets/img/glyph/sniper.webp" alt="" width="112" height="112" loading="lazy"></span>
         <h2>Trailer</h2>
       </header>
-      <div class="video" id="video" data-poster="assets/img/trailer-poster.jpg">
+      <div class="video" id="video">
         <button class="video-play" type="button" aria-label="Play the trailer">
-          <img src="assets/img/trailer-poster.jpg" alt="" loading="lazy">
+          <img src="assets/img/trailer-poster.jpg" alt="" width="1600" height="900" loading="lazy">
           <span class="play-ring" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-          <span class="video-note">Trailer coming soon</span>
         </button>
       </div>
-      <p class="fineprint video-consent">Playing the video loads it from YouTube (privacy-enhanced mode).</p>
+      <p class="fineprint video-consent" hidden>Playing the video loads it from YouTube (privacy-enhanced mode).</p>
     </div>
   </section>
 
-  <!-- ABOUT (Steam long description v4) -->
+  <!-- ABOUT (sections of the live Steam long description, same banners) -->
   <section class="section about" id="about">
-    <div class="wrap narrow">
+    <div class="wrap">
       <header class="sec-head">
+        <span class="emblem" aria-hidden="true"><img src="assets/img/glyph/overprime.webp" alt="" width="112" height="112" loading="lazy"></span>
         <h2>About the game</h2>
       </header>
-      <p class="about-intro">Fate has decided how every battle ends. The God of Last Chances disagrees. As his masked champion, travel from one doomed boss battle to the next, turn the fate of each one around, and give the world a last chance.</p>
-    </div>
-
-    <div class="wrap pillars">
-      <article class="pillar">
-        <div class="pillar-mark" aria-hidden="true">I</div>
-        <h3>Dodge everything</h3>
-        <p>The God of Last Chances grants you a premonition of every attack before it hits. Dash through flame, stone and storm, and land your blows in between. <em>Yep, it's AOE Dodge Simulator.</em></p>
-        <p>Build Hope with perfect dodges, close grazes and your own attacks. Spend it to heal when you're in a pinch, or pour all of it into one big hit. Combat is focused on the essentials, so movement, dodging and striking all flow into each other from the first minute.</p>
+      <article class="feature">
+        <div class="media clip">
+          <video muted loop playsinline preload="none" poster="assets/video/dodge.jpg" width="1170" height="390" aria-label="Gameplay: the champion dashes through The Storm Caller's expanding rings, earning Hope from perfect dodges."><source src="assets/video/dodge.mp4" type="video/mp4"></video>
+          <button class="clip-toggle" type="button" aria-label="Play clip"></button>
+        </div>
+        <div class="feature-text">
+          <h3><img src="assets/img/glyph/haste.webp" alt="" width="56" height="56" loading="lazy">Dodge everything</h3>
+          <div>
+            <p>The God of Last Chances grants you a premonition of every attack before it hits. Dash through flame, stone and storm, and land your blows in between. <em>Yep, it's an AOE Dodge Simulator.</em></p>
+            <p>Build Hope with perfect dodges, close grazes and your own attacks. Spend it to heal when you're in a pinch, or pour all of it into one big hit. Combat is focused on the essentials, so movement, dodging and striking all flow into each other from the first minute.</p>
+          </div>
+        </div>
       </article>
-      <article class="pillar">
-        <div class="pillar-mark" aria-hidden="true">II</div>
-        <h3>Shape your playstyle</h3>
-        <p>Choose which techniques, specializations and remnants to take into each fight, and shape them to suit your playstyle.</p>
+      <article class="feature">
+        <div class="media">
+          <img src="assets/img/feature/techniques.webp" alt="The Techniques screen: Wisp, Arc and Comet attacks, and the current dash, attack, support and heal setup." width="1170" height="390" loading="lazy">
+        </div>
+        <div class="feature-text">
+          <h3><img src="assets/img/glyph/potency.webp" alt="" width="56" height="56" loading="lazy">Shape your playstyle</h3>
+          <div>
+            <p>Choose which techniques, specializations and remnants to take into each fight, and shape them to suit your playstyle.</p>
+          </div>
+        </div>
       </article>
-      <article class="pillar">
-        <div class="pillar-mark" aria-hidden="true">III</div>
-        <h3>Chart the Astral Expanse</h3>
-        <p>Make your way across the Astral Expanse from one encounter to the next. Rush ahead on the main path, or explore side paths for extra power. Rest at the occasional respite, or test yourself on a gauntlet run.</p>
+      <article class="feature">
+        <div class="media">
+          <img src="assets/img/feature/map.webp" alt="The map of the Astral Expanse: branching paths of encounters across several regions." width="1170" height="390" loading="lazy">
+        </div>
+        <div class="feature-text">
+          <h3><img src="assets/img/glyph/reach.webp" alt="" width="56" height="56" loading="lazy">Chart the Astral Expanse</h3>
+          <div>
+            <p>Make your way across the Astral Expanse from one encounter to the next. Rush ahead on the main path, or explore side paths for extra power. Rest at the occasional respite, or test yourself on a gauntlet run.</p>
+          </div>
+        </div>
       </article>
-      <article class="pillar">
-        <div class="pillar-mark" aria-hidden="true">IV</div>
-        <h3>Bring a friend</h3>
-        <p>Play the whole journey in couch or online co-op. Pull each other back up, cross paths mid-dash, and line up your biggest hits together.</p>
+      <article class="feature">
+        <div class="media clip">
+          <video muted loop playsinline preload="none" poster="assets/video/coop.jpg" width="1170" height="390" aria-label="Gameplay: one player revives the other in a desert arena while attacks close in."><source src="assets/video/coop.mp4" type="video/mp4"></video>
+          <button class="clip-toggle" type="button" aria-label="Play clip"></button>
+        </div>
+        <div class="feature-text">
+          <h3><img src="assets/img/glyph/quick_cast.webp" alt="" width="56" height="56" loading="lazy">Bring a friend</h3>
+          <div>
+            <p>Play the whole journey in couch or online co-op. Pull each other back up, cross paths mid-dash, and line up your biggest hits together.</p>
+          </div>
+        </div>
       </article>
-    </div>
-
-    <div class="wrap narrow">
       <ul class="features">
         <li>Fast, intuitive dodging and combat focused on the essentials</li>
         <li>Varied boss battles, arenas and environments</li>
         <li>Many techniques, items and powers to find</li>
         <li>A main path to rush and side paths to explore</li>
-        <li>Solo, couch co-op or online co-op</li>
+        <li>Chill out at the Sanctum between fights, with side activities to enjoy</li>
+        <li>Play solo, couch co-op or online 2-person co-op</li>
       </ul>
     </div>
   </section>
 
   <!-- GALLERY -->
   <section class="section" id="gallery">
-    <div class="wrap">
+    <div class="wrap wide">
       <header class="sec-head">
+        <span class="emblem" aria-hidden="true"><img src="assets/img/glyph/architect.webp" alt="" width="112" height="112" loading="lazy"></span>
         <h2>Gallery</h2>
       </header>
-      <!-- Order matters: first is the featured wide tile. Full 1600x900 + -thumb 640x360 (featured thumb 1280x720). -->
+      <!-- 13 images = 4 full rows: the first tile is 2x2. Full 1600x900 + -thumb 640x360 (first thumb 1280x720). -->
       <ul class="gallery" id="gallery-list">
         <li><a href="assets/img/gallery/ringwarden.jpg"><img src="assets/img/gallery/ringwarden-thumb.jpg" alt="The Ringwarden's rings of green energy sweep a purple ruined arena as the champion dodges through the gap." width="1280" height="720" loading="lazy"></a></li>
         <li><a href="assets/img/gallery/tree.jpg"><img src="assets/img/gallery/tree-thumb.jpg" alt="The Rooted Warden bursts in orange fire while overlapping red danger zones mark where to dash." width="640" height="360" loading="lazy"></a></li>
         <li><a href="assets/img/gallery/map.jpg"><img src="assets/img/gallery/map-thumb.jpg" alt="The Astral Expanse map: a branching path of encounters leading to The Storm Caller." width="640" height="360" loading="lazy"></a></li>
         <li><a href="assets/img/gallery/dragon.jpg"><img src="assets/img/gallery/dragon-thumb.jpg" alt="The Many-Mouthed spits a wide orange fire cone across a bright green, lava-streaked arena." width="640" height="360" loading="lazy"></a></li>
         <li><a href="assets/img/gallery/dervish.jpg"><img src="assets/img/gallery/dervish-thumb.jpg" alt="The Whirling Dervish spins in a green ring while a pink beam sweeps the pale stone floor." width="640" height="360" loading="lazy"></a></li>
-        <li><a href="assets/img/gallery/jungle.jpg"><img src="assets/img/gallery/jungle-thumb.jpg" alt="A champion faces a towering green boss in a sunlit jungle clearing, with glowing orbs filling the air." width="640" height="360" loading="lazy"></a></li>
+        <li><a href="assets/img/gallery/jungle.jpg"><img src="assets/img/gallery/jungle-thumb.jpg" alt="The Undertow, a green sea creature, fills a sunlit beach with glowing orbs." width="640" height="360" loading="lazy"></a></li>
         <li><a href="assets/img/gallery/remnants.jpg"><img src="assets/img/gallery/remnants-thumb.jpg" alt="The Remnants screen, where anchored remnants are chosen to shape your playstyle." width="640" height="360" loading="lazy"></a></li>
         <li><a href="assets/img/gallery/hub.jpg"><img src="assets/img/gallery/hub-thumb.jpg" alt="The hearth hub at night, with a glowing doorway and a swirling blue portal in a purple forest." width="640" height="360" loading="lazy"></a></li>
-        <li><a href="assets/img/gallery/mimic.jpg"><img src="assets/img/gallery/mimic-thumb.jpg" alt="Fireballs and red blast zones cover a castle courtyard in the fight against The Guarded Maw." width="640" height="360" loading="lazy"></a></li>
+        <li><a href="assets/img/gallery/mimic.jpg"><img src="assets/img/gallery/mimic-thumb.jpg" alt="Fireballs and red blast zones cover a castle courtyard in the fight against The Gilded Maw." width="640" height="360" loading="lazy"></a></li>
         <li><a href="assets/img/gallery/desert.jpg"><img src="assets/img/gallery/desert-thumb.jpg" alt="A lone champion crosses a ruined desert canyon of broken pillars and drifting dust." width="640" height="360" loading="lazy"></a></li>
         <li><a href="assets/img/gallery/techniques.jpg"><img src="assets/img/gallery/techniques-thumb.jpg" alt="The Techniques screen, with the Wisp, Arc and Comet attack options and their specializations." width="640" height="360" loading="lazy"></a></li>
         <li><a href="assets/img/gallery/stormcaller.jpg"><img src="assets/img/gallery/stormcaller-thumb.jpg" alt="Two heroes dodge red danger circles and lightning against The Storm Caller on a dark arena." width="640" height="360" loading="lazy"></a></li>
@@ -160,10 +188,13 @@
 
   <!-- WISHLIST BAND -->
   <section class="band" aria-label="Wishlist">
-    <div class="band-art" aria-hidden="true"></div>
+    <picture class="band-art" aria-hidden="true">
+      <source media="(max-width: 820px)" srcset="assets/img/band-900.webp">
+      <img src="assets/img/band-2400.webp" alt="" width="2400" height="775" loading="lazy">
+    </picture>
     <div class="wrap band-inner">
-      <p class="band-line">Be the world's last chance.</p>
-      <a class="btn btn-primary js-steam" href="#" data-label-off="Steam page coming soon"><span>Wishlist on Steam</span></a>
+      <p class="band-line">Be the world's<br>last chance.</p>
+      <a class="btn btn-primary js-steam" href="https://store.steampowered.com/app/5623640/Hope_Dies_Last/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-9.96 9.1l5.36 2.22a2.8 2.8 0 0 1 1.6-.5h.16l2.39-3.46v-.05a3.79 3.79 0 1 1 3.79 3.79h-.09l-3.4 2.43v.13a2.84 2.84 0 0 1-5.63.56L2.4 14.7A10 10 0 1 0 12 2Zm-4.73 15.2-1.23-.51a2.13 2.13 0 1 0 1.16-2.91l1.27.53a1.57 1.57 0 1 1-1.2 2.9Zm9.38-7.58a2.52 2.52 0 1 0-2.52 2.52 2.53 2.53 0 0 0 2.52-2.52Zm-4.42 0a1.9 1.9 0 1 1 1.9 1.9 1.9 1.9 0 0 1-1.9-1.9Z"/></svg><span>Wishlist on Steam</span></a>
     </div>
   </section>
 
@@ -171,29 +202,30 @@
   <section class="section" id="facts">
     <div class="wrap facts-wrap">
       <header class="sec-head">
+        <span class="emblem" aria-hidden="true"><img src="assets/img/glyph/fifth_strike.webp" alt="" width="112" height="112" loading="lazy"></span>
         <h2>Facts</h2>
       </header>
       <dl class="facts">
         <div><dt>Developer</dt><dd>Waking Horizon Studio</dd></div>
         <div><dt>Genre</dt><dd>Action RPG boss rush</dd></div>
-        <div><dt>Platforms</dt><dd>PC (Steam), Steam Deck</dd></div>
-        <div><dt>Players</dt><dd>Solo, couch co-op or online co-op (2 players)</dd></div>
-        <div><dt>Controls</dt><dd>Keyboard &amp; mouse, gamepad</dd></div>
-        <div><dt>Release</dt><dd>To be announced</dd></div>
+        <div><dt>Platform</dt><dd>PC (Steam)</dd></div>
+        <div><dt>Players</dt><dd>1&#8211;2: solo, couch or online co&#8209;op</dd></div>
+        <div><dt>Controls</dt><dd>Gamepad, keyboard &amp; mouse</dd></div>
+        <div><dt>Release</dt><dd>2027</dd></div>
       </dl>
-      <p class="fineprint"><a href="press/">Press kit</a>: descriptions, logos, key art and screenshots.</p>
-      <!-- TODO: press contact once available -->
+      <p class="maker">Hope Dies Last is made by one person in Finland. Writing about it? Grab the <a href="press/">press kit</a>.</p>
     </div>
   </section>
 </main>
 
 <footer class="footer">
   <div class="wrap footer-inner">
-    <img class="studio" src="assets/img/studio-logo.png" alt="Waking Horizon Studio" width="640" height="154" loading="lazy">
+    <a href="https://www.wakinghorizon.eu/"><img class="studio" src="assets/img/studio-logo.png" alt="Waking Horizon Studio" width="640" height="154" loading="lazy"></a>
     <nav class="footer-links" aria-label="Links">
-      <a class="js-steam" href="#" data-label-off="Steam (soon)">Steam</a>
+      <a class="js-steam" href="https://store.steampowered.com/app/5623640/Hope_Dies_Last/" target="_blank" rel="noopener">Steam</a>
+      <a href="https://discord.gg/ESdpRdY2vh" target="_blank" rel="noopener">Discord</a>
       <a href="press/">Press kit</a>
-      <!-- TODO: socials (Discord, Bluesky, YouTube...) once accounts are public -->
+      <a href="mailto:wakinghorizonstudio@gmail.com">Contact</a>
     </nav>
     <p class="fineprint">&copy; 2026 Waking Horizon Studio. All rights reserved.<br>
       This site uses no cookies or tracking. Fonts: Cinzel and Crimson Pro (SIL Open Font License).</p>

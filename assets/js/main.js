@@ -2,42 +2,95 @@
   "use strict";
   var cfg = window.HDL_CONFIG || {};
 
-  // Steam buttons
-  document.querySelectorAll(".js-steam").forEach(function (a) {
-    if (cfg.steamUrl) {
-      a.href = cfg.steamUrl;
-      a.target = "_blank";
-      a.rel = "noopener";
-    } else {
-      a.removeAttribute("href");
-      a.setAttribute("aria-disabled", "true");
-      a.classList.add("is-off");
-      var label = a.getAttribute("data-label-off");
-      var span = a.querySelector("span:not(.ico)") || a;
-      if (label) span.textContent = label;
-    }
-  });
+  var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Trailer: click-to-load, youtube-nocookie, nothing loads from YouTube before the click
+  // Steam buttons
+  if (cfg.steamUrl) {
+    document.querySelectorAll(".js-steam").forEach(function (a) { a.href = cfg.steamUrl; });
+  }
+
+  // Trailer: nothing loads before the click. YouTube (youtube-nocookie) when an id is set, else the local file.
   var video = document.getElementById("video");
   if (video) {
-    var btn = video.querySelector(".video-play");
-    if (cfg.youtubeId) {
-      video.classList.add("has-video");
-      btn.addEventListener("click", function () {
-        var f = document.createElement("iframe");
-        f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(cfg.youtubeId) + "?autoplay=1&rel=0";
-        f.title = "Hope Dies Last trailer";
-        f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-        f.allowFullscreen = true;
-        video.replaceChildren(f);
-      });
-    } else {
-      btn.disabled = true;
-      btn.setAttribute("aria-label", "Trailer coming soon");
-      var consent = document.querySelector(".video-consent");
-      if (consent) consent.hidden = true;
+    var consent = document.querySelector(".video-consent");
+    if (cfg.youtubeId && consent) consent.hidden = false;
+    video.querySelector(".video-play").addEventListener("click", function () {
+      var el;
+      if (cfg.youtubeId) {
+        el = document.createElement("iframe");
+        el.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(cfg.youtubeId) + "?autoplay=1&rel=0";
+        el.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        el.allowFullscreen = true;
+      } else {
+        el = document.createElement("video");
+        el.src = cfg.trailerFile;
+        el.controls = el.autoplay = el.playsInline = true;
+      }
+      el.title = "Hope Dies Last trailer";
+      video.replaceChildren(el);
+      el.focus();
+    });
+  }
+
+  // Looping clips: load and play only while on screen; each visible clip has its own pause button
+  document.querySelectorAll(".clip").forEach(function (box) {
+    var v = box.querySelector("video");
+    var t = box.querySelector(".clip-toggle");
+    var wanted = !calm, seen = false;
+    function sync() {
+      if (wanted && seen) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause();
+      if (t) {
+        t.classList.toggle("is-playing", wanted);
+        t.setAttribute("aria-label", wanted ? "Pause clip" : "Play clip");
+      }
     }
+    if (t) t.addEventListener("click", function () { wanted = !wanted; seen = true; sync(); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; sync(); }, { threshold: 0.2 }).observe(box);
+    }
+    sync();
+  });
+
+  // Embers over the key art, drifting from the golem's impact; paused off screen
+  var cv = document.getElementById("embers");
+  if (cv && !calm && "IntersectionObserver" in window) {
+    var cx = cv.getContext("2d"), W, H, raf = 0, last = 0, P = [];
+    var size = function () {
+      var d = Math.min(devicePixelRatio || 1, 1.5);
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+    };
+    var spawn = function (p, first) {
+      p.x = W * (0.42 + Math.random() * 0.58);
+      p.y = first ? Math.random() * H : H * (0.6 + Math.random() * 0.45);
+      p.vx = -(6 + Math.random() * 26); p.vy = -(10 + Math.random() * 34);
+      p.r = 0.6 + Math.random() * 1.7; p.life = 0; p.max = 4 + Math.random() * 6; p.ph = Math.random() * 6.3;
+      return p;
+    };
+    var tick = function (now) {
+      var dt = Math.min((now - last) / 1000, 0.05); last = now;
+      cx.clearRect(0, 0, W, H);
+      cx.globalCompositeOperation = "lighter";
+      P.forEach(function (p) {
+        p.life += dt;
+        if (p.life > p.max || p.y < -5 || p.x < -5) spawn(p);
+        p.x += (p.vx + Math.sin(p.life * 1.7 + p.ph) * 12) * dt; p.y += p.vy * dt;
+        var a = Math.sin(Math.PI * Math.min(p.life / p.max, 1)) * (0.55 + 0.45 * Math.sin(p.life * 7 + p.ph));
+        if (a <= 0) return;
+        cx.fillStyle = "rgba(255,176,84," + (a * 0.16) + ")";
+        cx.beginPath(); cx.arc(p.x, p.y, p.r * 4, 0, 6.3); cx.fill();
+        cx.fillStyle = "rgba(255,214,150," + a + ")";
+        cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.3); cx.fill();
+      });
+      raf = requestAnimationFrame(tick);
+    };
+    size();
+    for (var i = 0, n = W < 600 ? 22 : 55; i < n; i++) { P.push(spawn({}, true)); P[i].life = Math.random() * P[i].max; }
+    addEventListener("resize", size);
+    new IntersectionObserver(function (e) {
+      cancelAnimationFrame(raf);
+      if (e[e.length - 1].isIntersecting) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    }).observe(cv);
   }
 
   // Top bar: solid after leaving the hero
@@ -50,8 +103,8 @@
   }
 
   // Reveal on scroll
-  var reveal = document.querySelectorAll(".pillar, .sec-head, .gallery li, .facts > div, .lead");
-  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  var reveal = document.querySelectorAll(".sec-head, .feature, .features li, .gallery li, .facts > div, .fate-line");
+  if ("IntersectionObserver" in window && !calm) {
     reveal.forEach(function (el) { el.classList.add("rv"); });
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
@@ -62,7 +115,7 @@
   }
 
   // Lightbox
-  var links = Array.prototype.slice.call(document.querySelectorAll("#gallery-list a"));
+  var links = Array.prototype.slice.call(document.querySelectorAll("#gallery-list a:not(.dl-cap)"));
   var lb = document.getElementById("lightbox");
   if (!lb || !links.length) return;
   var img = lb.querySelector(".lb-img");

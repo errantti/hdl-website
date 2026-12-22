@@ -11,7 +11,7 @@ ABOUT THE GAME
 Fate has decided how every battle ends. The God of Last Chances disagrees. As his masked champion, travel from one doomed boss battle to the next, turn the fate of each one around, and give the world a last chance.
 
 DODGE EVERYTHING
-The God of Last Chances grants you a premonition of every attack before it hits. Dash through flame, stone and storm, and land your blows in between. Yep, it's AOE Dodge Simulator.
+The God of Last Chances grants you a premonition of every attack before it hits. Dash through flame, stone and storm, and land your blows in between. Yep, it's an AOE Dodge Simulator.
 Build Hope with perfect dodges, close grazes and your own attacks. Spend it to heal when you're in a pinch, or pour all of it into one big hit. Combat is focused on the essentials, so movement, dodging and striking all flow into each other from the first minute.
 
 SHAPE YOUR PLAYSTYLE
@@ -28,7 +28,11 @@ FEATURES
 - Varied boss battles, arenas and environments
 - Many techniques, items and powers to find
 - A main path to rush and side paths to explore
-- Solo, couch co-op or online co-op
+- Chill out at the Sanctum between fights, with side activities to enjoy
+- Play solo, couch co-op or online 2-person co-op
+
+THE STUDIO
+Waking Horizon Studio is a one-person game studio in Finland that makes top-down action games in dark fantasy worlds. Previous game: Echoes of Myth (Steam). Formerly Shifting Reality Interactive.
 
 AI DISCLOSURE
 The game was developed using a combination of traditional development methods, licensed 2D and 3D assets, animations and sound effects, and AI tools.
@@ -37,8 +41,13 @@ AI tools were used to assist with programming, development tools, level editing,
 
 FACTS
 Developer: Waking Horizon Studio
+Publisher: Waking Horizon Studio
 Genre: Action RPG boss rush
-Platforms: PC (Steam), Steam Deck
-Players: Solo, couch co-op or online co-op (2 players)
-Controls: Keyboard & mouse, gamepad
-Release: To be announced
+Platform: PC (Steam)
+Players: 1-2: solo, couch co-op or online co-op
+Controls: Gamepad, keyboard & mouse
+Release: 2027
+Price: To be announced
+Steam: https://store.steampowered.com/app/5623640/Hope_Dies_Last/
+Studio: https://www.wakinghorizon.eu/
+Press contact: wakinghorizonstudio@gmail.com
